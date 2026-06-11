@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to Neztam</h1>
+    <p>A modern web application with SQL Server integration, user authentication, and real-time analytics.</p>
+    
+    @if (User?.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-primary btn-lg" href="/Dashboard" role="button">Go to Dashboard &raquo;</a>
+    }
+    else
+    {
+        <div class="mt-4">
+            <p>Please login to access the application</p>
+            <a class="btn btn-primary btn-lg" href="/Identity/Account/Login" role="button">Login &raquo;</a>
+            <a class="btn btn-secondary btn-lg" href="/Identity/Account/Register" role="button">Register &raquo;</a>
+        </div>
+    }
+</div>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <h2>🔐 User Authentication</h2>
+        <p>Secure login and registration system with user credentials stored in SQL Server database.</p>
+    </div>
+    <div class="col-md-4">
+        <h2>💾 Database Integration</h2>
+        <p>Full SQL Server integration with Entity Framework Core for data access and management.</p>
+    </div>
+    <div class="col-md-4">
+        <h2>📊 Data Views</h2>
+        <p>Display data from SQL Server database views on the dashboard for real-time analytics.</p>
+    </div>
+</div>
